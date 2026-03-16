@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gameofevil</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <div class="scanlines"></div>
+      <div class="vignette"></div>
+      <div class="glitch-layer" id="glitchLayer" aria-hidden="true"></div>
+      <div class="broken-overlay" id="brokenOverlay" aria-hidden="true"></div>
+
+      <header class="window-bar">
+        <div class="window-title">
+          <span class="status-led"></span>
+          <span id="windowTitleText"></span>
+        </div>
+        <div class="window-controls">
+          <button id="settingsButton" class="ghost-button" type="button"></button>
+          <button id="refuseButton" class="ghost-button" type="button"></button>
+          <button id="fakeCloseButton" class="close-button" type="button">
+            ×
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="terminal-panel panel">
+          <div id="terminalPanelLabel" class="panel-label"></div>
+          <div id="terminalOutput" class="terminal-output" aria-live="polite"></div>
+
+          <div id="menuActions" class="action-row">
+            <button id="newGameButton" class="primary-button" type="button"></button>
+            <button id="continueButton" class="secondary-button" type="button"></button>
+            <button id="galleryButton" class="secondary-button" type="button"></button>
+            <button id="settingsMenuButton" class="secondary-button" type="button"></button>
+          </div>
+
+          <div id="choicePanel" class="choice-panel hidden"></div>
+
+          <div id="continuePrompt" class="continue-prompt hidden">
+            <div id="continueHint" class="continue-hint"></div>
+            <button id="continueStoryButton" class="primary-button" type="button"></button>
+          </div>
+
+          <div id="endingActions" class="action-row hidden">
+            <button id="playAgainButton" class="primary-button" type="button"></button>
+            <button id="returnMenuButton" class="secondary-button" type="button"></button>
+            <button id="galleryAfterEndingButton" class="secondary-button" type="button"></button>
+          </div>
+        </section>
+
+        <aside class="status-panel panel">
+          <div id="statusPanelLabel" class="panel-label"></div>
+
+          <div class="status-block">
+            <div id="balanceLabel" class="status-title"></div>
+            <div id="balanceValue" class="status-value">$0</div>
+          </div>
+
+          <div class="status-block">
+            <div id="influencePanelLabel" class="status-title"></div>
+            <div id="influenceLabel" class="status-value"></div>
+            <div class="meter">
+              <span id="influenceMeter"></span>
+            </div>
+          </div>
+
+          <div class="status-block">
+            <div id="riskPanelLabel" class="status-title"></div>
+            <div id="riskLabel" class="status-value warning-text"></div>
+            <div class="meter risk-meter">
+              <span id="riskMeter"></span>
+            </div>
+          </div>
+
+          <div class="status-block">
+            <div id="sessionNotesLabel" class="status-title"></div>
+            <div id="sessionSummary" class="session-summary"></div>
+          </div>
+        </aside>
+      </main>
+
+      <aside id="notificationStack" class="notification-stack" aria-live="assertive"></aside>
+
+      <section id="languageScreen" class="modal" aria-hidden="false">
+        <div class="modal-card panel startup-card">
+          <div id="languagePanelLabel" class="panel-label"></div>
+          <h2 id="languageScreenTitle"></h2>
+          <div id="languageScreenBody" class="modal-copy"></div>
+          <div id="startupLanguageOptions" class="language-selection-row"></div>
+          <p id="languageScreenNote" class="modal-note"></p>
+          <button id="startupContinueButton" class="primary-button wide-button" type="button"></button>
+        </div>
+      </section>
+
+      <section id="settingsModal" class="modal hidden" aria-hidden="true">
+        <div class="modal-card panel settings-card">
+          <div class="modal-header">
+            <div>
+              <div id="settingsPanelLabel" class="panel-label"></div>
+              <h2 id="settingsTitle"></h2>
+            </div>
+            <button id="closeSettingsButton" class="close-button" type="button">
+              ×
+            </button>
+          </div>
+
+          <div class="modal-copy">
+            <h3 id="settingsLanguageLabel" class="modal-subtitle"></h3>
+            <p id="settingsBody"></p>
+            <div id="settingsLanguageOptions" class="language-selection-row compact"></div>
+            <div class="settings-section">
+              <h3 id="settingsAudioLabel" class="modal-subtitle"></h3>
+              <p id="settingsAudioBody"></p>
+              <div class="audio-controls">
+                <button id="audioToggleButton" class="secondary-button" type="button"></button>
+                <span id="audioStatusLabel" class="audio-status"></span>
+              </div>
+            </div>
+            <div class="settings-section">
+              <div class="settings-section-header">
+                <h3 id="notificationLogLabel" class="modal-subtitle"></h3>
+                <button id="clearNotificationLogButton" class="ghost-button small-button" type="button"></button>
+              </div>
+              <div id="notificationHistoryList" class="notification-history" aria-live="polite"></div>
+            </div>
+            <p id="settingsHint" class="modal-note"></p>
+          </div>
+
+          <div class="action-row modal-actions">
+            <button id="settingsQuitButton" class="secondary-button" type="button"></button>
+            <button id="settingsCloseButton" class="primary-button" type="button"></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="galleryModal" class="modal hidden" aria-hidden="true">
+        <div class="modal-card panel">
+          <div class="modal-header">
+            <div>
+              <div id="galleryPanelLabel" class="panel-label"></div>
+              <h2 id="galleryTitle"></h2>
+            </div>
+            <button id="closeGalleryButton" class="close-button" type="button">
+              ×
+            </button>
+          </div>
+
+          <div class="gallery-layout">
+            <div id="galleryGrid" class="gallery-grid"></div>
+            <div id="galleryDetail" class="gallery-detail"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>
